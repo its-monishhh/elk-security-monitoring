@@ -1,0 +1,13 @@
+{
+  "size": 0,
+  "query": {"bool":{"filter":[
+    {"term":{"event.outcome":"failure"}},
+    {"range":{"@timestamp":{"gte":"now-24h","lte":"now"}}}
+  ]}},
+  "aggs":{
+    "recent":{"filter":{"range":{"@timestamp":{"gte":"now-5m"}}},
+      "aggs":{"ips":{"terms":{"field":"source.ip","size":100}}}},
+    "timeline":{"date_histogram":{"field":"@timestamp","fixed_interval":"5m"}},
+    "top_ips":{"terms":{"field":"source.ip","size":10}}
+  }
+}

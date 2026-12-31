@@ -1,0 +1,25 @@
+digraph SOC {
+graph [bgcolor="#f5f8fc",pad=.38,nodesep=.45,ranksep=.46,fontname="DejaVu Sans Bold",fontsize=20,fontcolor="#112c48",labelloc=t,label="Authentication monitoring   /   Proposed multi-cluster deployment\n "]
+node [shape=box,style="filled,rounded",color="#c4d6e7",fillcolor="white",fontname="DejaVu Sans",fontsize=12,fontcolor="#16334d",margin=".22,.13"]
+edge [color="#477693",arrowsize=.7,fontname="DejaVu Sans",fontsize=10,fontcolor="#304a65"]
+a [label="Site A   /   Corporate\nVPN · Linux SSH · identity provider"]
+b [label="Site B   /   Cloud\nWeb portal · API gateway · SSO"]
+c [label="Elastic Agent → Logstash A\nPersistent queue · parse · reject invalid"]
+d [label="Elastic Agent → Logstash B\nPersistent queue · parse · reject invalid"]
+e [label="Elasticsearch A   /   corp\nLocal auth-* · replicas · retention",fillcolor="#116d73",fontcolor="white"]
+f [label="Elasticsearch B   /   cloud\nLocal auth-* · replicas · retention",fillcolor="#116d73",fontcolor="white"]
+g [label="Central Elasticsearch   /   SOC cluster\nCross-cluster search     corp:auth-*, cloud:auth-*\nLocal rule state and alerts",fillcolor="#153451",fontcolor="white"]
+h [label="Kibana   /   SOC space\nDashboards · scheduled rule · investigation",fillcolor="#d5eeeb"]
+i [label="Analysts\nRead events and triage"]
+j [label="Engineers\nManage rules and pipelines"]
+k [label="SOC leads\nRead dashboards"]
+a->c->e
+b->d->f
+e->g [dir=back,label="  TLS · scoped remote key"]
+f->g [dir=back,label="  TLS · scoped remote key"]
+{rank=same;e;f}
+g->h [dir=both,label="  HTTPS · restricted service identity"]
+h->i [dir=back]
+h->j [dir=back,label="  SSO · role-based access"]
+h->k [dir=back]
+}

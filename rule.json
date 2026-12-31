@@ -1,0 +1,30 @@
+{
+  "name": "Repeated login failures by IP",
+  "consumer": "alerts",
+  "rule_type_id": ".index-threshold",
+  "schedule": {
+    "interval": "1m"
+  },
+  "enabled": true,
+  "actions": [],
+  "tags": [
+    "auth-lab"
+  ],
+  "params": {
+    "index": [
+      "lab-auth"
+    ],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "top",
+    "termField": "source.ip",
+    "termSize": 100,
+    "timeWindowSize": 5,
+    "timeWindowUnit": "m",
+    "thresholdComparator": ">=",
+    "threshold": [
+      5
+    ],
+    "filterKuery": "event.outcome: \"failure\""
+  }
+}
